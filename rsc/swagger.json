@@ -1,0 +1,147 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Nutri API",
+    "version": "1.0.0",
+    "description": "Documentacao basica da API para nutricionista"
+  },
+  "paths": {
+    "/saude": {
+      "get": {
+        "summary": "Verifica a saude da API",
+        "responses": {
+          "200": {
+            "description": "API operacional"
+          }
+        }
+      }
+    },
+    "/autenticacao/cadastro": {
+      "post": {
+        "summary": "Cadastro de usuario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "nome": "Maria Nutri",
+                "email": "maria@nutri.com",
+                "senha": "123456"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuario cadastrado"
+          },
+          "409": {
+            "description": "Usuario ja existe"
+          }
+        }
+      }
+    },
+    "/autenticacao/entrar": {
+      "post": {
+        "summary": "Login do usuario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "email": "nutri@demo.com",
+                "senha": "123456"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token retornado"
+          },
+          "401": {
+            "description": "Credenciais invalidas"
+          }
+        }
+      }
+    },
+    "/pacientes": {
+      "get": {
+        "summary": "Lista pacientes",
+        "responses": {
+          "200": {
+            "description": "Lista de pacientes"
+          },
+          "401": {
+            "description": "Nao autorizado"
+          }
+        }
+      },
+      "post": {
+        "summary": "Cria paciente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "nome": "Paciente 1",
+                "idade": 30,
+                "objetivo": "emagrecimento"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Paciente criado"
+          },
+          "401": {
+            "description": "Nao autorizado"
+          }
+        }
+      }
+    },
+    "/pacientes/calcular-imc": {
+      "post": {
+        "summary": "Calcula IMC do paciente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "peso": 72,
+                "altura": 1.75
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "IMC calculado com sucesso",
+            "content": {
+              "application/json": {
+                "example": {
+                  "imc": 23.51,
+                  "classificacao": "normal"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parametros invalidos",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "peso e altura devem ser maiores que zero"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nao autorizado"
+          }
+        }
+      }
+    }
+  }
+}

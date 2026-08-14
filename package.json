@@ -1,0 +1,38 @@
+{
+  "name": "nutri-api",
+  "version": "1.0.0",
+  "description": "API simplificada para nutricionista",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "npm run test:jest",
+    "test:jest": "jest --runInBand --coverage",
+    "test:unit": "jest --runInBand tests/patientImc.service.test.js",
+    "test:integration": "jest --runInBand tests/auth.test.js tests/patient.test.js",
+    "test:mocha": "mocha \"tests/mocha/**/*.mocha.js\"",
+    "test:relatorio:clean": "node -e \"const fs=require('fs');fs.rmSync('tests/reports',{recursive:true,force:true});fs.mkdirSync('tests/reports',{recursive:true});\"",
+    "test:relatorio": "npm run test:relatorio:clean && mocha \"tests/mocha/**/*.mocha.js\" --reporter mochawesome --reporter-options reportDir=tests/reports,reportFilename=relatorio-mochawesome,overwrite=true,html=true,json=true"
+  },
+  "keywords": [
+    "api",
+    "nutricao",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "mocha": "^11.8.0",
+    "mochawesome": "^8.0.1",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.1.1"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
